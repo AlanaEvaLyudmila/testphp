@@ -1,18 +1,8 @@
 <?php
-
 require_once "functions.php";
-$users = GetUsers();
 
 $id = $_GET["id"] ?? "";
-
-$selectedUser = null;
-
-foreach($users as $user){
-    if($user["id"]==$id){
-        $selectedUser = $user;
-        break;
-    }
-}
+$user = getUsersId($id);
 ?>
 
 <!DOCTYPE html>
@@ -23,13 +13,13 @@ foreach($users as $user){
     <title>Профиль пользователя</title>
 </head>
 <body>
-    <?php if ($selectedUser===null): ?>
+    <?php if ($user === false): ?>
         <p>Анкета не найдена</p>
     <?php else: ?>
          <div>
-            <p>Имя: <?php echo $selectedUser["name"];?></p>
-            <p>Возраст: <?php echo $selectedUser["age"];?></p>
-            <p>Любимый язык: <?php echo $selectedUser["language"];?></p>
+            <p>Имя: <?php echo $user["name"];?></p>
+            <p>Возраст: <?php echo $user["age"];?></p>
+            <p>Любимый язык: <?php echo $user["language"];?></p>
             
         </div>
     <?php endif; ?>

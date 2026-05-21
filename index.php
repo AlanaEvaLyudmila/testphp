@@ -1,28 +1,27 @@
 <?php
-// echo "Оно работает!";
+
+require_once "functions.php";
+
 $name = "";
 $age = "";
 $language ="";
 
-require_once "functions.php";
-$users = GetUsers();
+
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
     $name = $_POST["name"] ?? "";
     $age = $_POST["age"] ?? "";
     $language = $_POST["language"] ?? "";
 
-    $newUser = [
-        "id" => time(),
-        "name" => $name,
-        "age" => $age,
-        "language" => $language
-    ];
-    $users[] = $newUser;
-    saveUsers();
-    
+    saveUsers($name,$age,$language);
+    $name = "";
+    $age = "";
+    $language ="";
+
 }
 
+$users = GetUsers();
+phpinfo();
 ?>
 
 <!DOCTYPE html>
@@ -47,9 +46,6 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
         <button type="submit">Отправить</button>
 
     </form>
-    <!-- <p>Привет, <?php echo $name; ?>!</p>
-    <p>Тебе <?php echo $age; ?> лет</p>
-    <p>Твой любимый язык <?php echo $language; ?></p> -->
 
     <h2>Сохраненные анкеты</h2>
     <?php foreach ($users as $user): ?>

@@ -1,17 +1,49 @@
 <?php
+$dbFile = "database.db";
 
-function GetUsers(){
-    $file = "data.json";
-    if(!file_exists($file)){
-        file_put_contents($file,"[]");
-    }
+function getDB(){
+    global $dbFile;
+    
+    $db = new PDO("sqlite:" . $dbFile);
 
-    $json = file_get_contents($file);
-    return json_decode($json,true);
+    $db ->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $db -> exec("
+        CREATE TABLE IF NOT EXISTS users(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        age INTEGER NOT NULL,
+        language TEXT NOT NULL
+    )
+    ");
+    return $db;
 }
 
-function saveUsers(){
-    $file = "data.json";
-    $newJson = json_encode($users, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-    file_put_contents($file,$newJson);
+function getUsers(){
+    $db = getDB();
+    
+    $result = $db->query("SELECT * FROM users ORDER BY id DESC");
+    
+    return $result->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getUsersId($id){
+    $db = getDB();
+    $stmt = $db-> prepare("SELECT * FROM users WHERE id = :id");
+    $stmt->execute(
+        ["id" => $id]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+function saveUsers($name, $age, $language){
+    $db = getDB();
+    $stmt = $db->prepare("
+    INSERT INTO users(name, age,language)
+    VALUES(:name, :age, :language)
+    ");
+    $stmt->execute([
+        "name"=>$name,
+        "age"=>$age,
+        "language"=>$language
+    ]);
 }
