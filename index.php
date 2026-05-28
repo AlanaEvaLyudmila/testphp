@@ -21,7 +21,6 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 }
 
 $users = GetUsers();
-phpinfo();
 ?>
 
 <!DOCTYPE html>
@@ -54,6 +53,8 @@ phpinfo();
             <p>Возраст: <?php echo $user["age"];?></p>
             <p>Любимый язык: <?php echo $user["language"];?></p>
             <a href="profile.php?id=<?php echo $user["id"]?>"> Подробнее </a>
+            <a href="edit.php?id=<?php echo $user["id"]?>"> Редактировать</a>
+            <a href="delete.php?id=<?php echo $user["id"]?>"> Удалить</a>
         </div>
     <?php endforeach; ?>
 </body>

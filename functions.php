@@ -47,3 +47,28 @@ function saveUsers($name, $age, $language){
         "language"=>$language
     ]);
 }
+
+function updateUser($id, $name, $age, $language){
+    $db = getDB();
+    $stmt = $db->prepare("
+    UPDATE users
+    SET name = :name,
+        age = :age,
+        language = :language
+    WHERE id = :id
+    ");
+    $stmt->execute([
+        "id"=>$id,
+        "name"=>$name,
+        "age"=>$age,
+        "language"=>$language
+    ]);
+}
+
+function deleteUser($id){
+    $db = getDb();
+    $stmt = $db->prepare("DELETE FROM users WHERE id =:id");
+    $stmt->execute([
+        "id"=>$id
+    ]);
+}
